@@ -15,4 +15,11 @@ class AuthorSpider(scrapy.Spider):
         if next_page is not None:
             yield response.follow(next_page, callback=self.parse)
 
-    def parse_author(self, response): ...
+    def parse_author(self, response):
+        yield {
+            'name': response.css('h3::text').get(),
+            'born_date': response.css('span.author-born-date::text').get(),
+            'born_location': response.css(
+                'span.author-born-location::text'
+            ).get(),
+        }
