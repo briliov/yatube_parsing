@@ -7,4 +7,12 @@ class AuthorSpider(scrapy.Spider):
     start_urls = ['https://quotes.toscrape.com']  # noqa: RUF012
 
     def parse(self, response):
-        pass
+        all_authors = response.css('a[href^="/author/"]')
+        for author_link in all_authors:
+            yield response.follow(author_link, callback=self.parse_author)
+
+        next_page = response.css('li.next a::attr(href)').get()
+        if next_page is not None:
+            yield response.follow(next_page, callback=self.parse)
+
+    def parse_author(self, response): ...
