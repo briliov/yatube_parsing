@@ -101,3 +101,7 @@ FEEDS = {
         'overwrite': True,
     },
 }
+
+ITEM_PIPELINES = {
+    'yatube_parsing.pipelines.QuotesToDBPipeline': 300,
+}
