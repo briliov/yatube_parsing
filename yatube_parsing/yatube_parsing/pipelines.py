@@ -1,13 +1,10 @@
-# Define your item pipelines here
-#
-# Don't forget to add your pipeline to the ITEM_PIPELINES setting
-# See: https://docs.scrapy.org/en/latest/topics/item-pipeline.html
+from sqlalchemy import Integer, String, Text
+from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
-# useful for handling different item types with a single interface
-from itemadapter import ItemAdapter
-
-
-class YatubeParsingPipeline:
-    def process_item(self, item):
-        return item
+class Quote(DeclarativeBase):
+    __tablename__ = 'quote'
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, unique=True)
+    text: Mapped[str] = mapped_column(Text)
+    author: Mapped[str] = mapped_column(String(200))
+    tags: Mapped[str] = mapped_column(String(400))
