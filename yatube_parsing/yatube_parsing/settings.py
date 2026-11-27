@@ -89,19 +89,6 @@ FEED_EXPORT_ENCODING = 'utf-8'
 FEED_MODE = 'create'
 
 
-FEEDS = {
-    'quotes_text.csv': {
-        'format': 'csv',
-        'fields': ['text', 'tags'],
-        'overwrite': True,
-    },
-    'quotes_author.csv': {
-        'format': 'csv',
-        'fields': ['author'],
-        'overwrite': True,
-    },
-}
-
 ITEM_PIPELINES = {
-    'yatube_parsing.pipelines.QuotesToDBPipeline': 300,
+    'yatube_parsing.pipelines.MondayPipeline': 300,
 }
